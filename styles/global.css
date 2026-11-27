@@ -32,7 +32,7 @@ a {
     color: inherit;
 }
 
-a :hover{
+a:hover{
     color: var(--brand-color-light)
 }
 
@@ -60,7 +60,7 @@ main {
     grid-template-areas: 
     "featured featured"
     "weekly weekly"
-    "ai asside";
+    "ai aside";
     
 }
 

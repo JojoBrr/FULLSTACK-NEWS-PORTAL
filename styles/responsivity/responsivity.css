@@ -1,0 +1,261 @@
+/* ==========================================================
+   RESPONSIVIDADE | PORTAL DE NOTICIAS
+   Abordagem: desktop-first (o design original e para desktop,
+   entao vamos "encolhendo" conforme a tela diminui).
+
+   Breakpoints usados:
+   1280px -> notebook pequeno
+   1024px -> tablet na horizontal
+    768px -> tablet na vertical
+    480px -> celular
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   NOTEBOOK PEQUENO (ate 1280px)
+   "Mais lidas" tinha 4 colunas de 289px fixos (estourava a
+   tela). Agora as colunas dividem o espaco igualmente.
+   ---------------------------------------------------------- */
+@media (max-width: 1280px) {
+
+    #weekly > div {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Imagem acompanha a largura da coluna sem deformar */
+    #weekly img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   TABLET NA HORIZONTAL (ate 1024px)
+   O layout ainda tem 2 colunas (conteudo + lateral), so
+   deixamos tudo um pouco mais compacto.
+   ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+
+    main {
+        row-gap: 56px;
+        column-gap: 24px;
+    }
+
+    /* Noticia principal um pouco menor */
+    #featured .card figcaption {
+        padding: 16px;
+    }
+
+    #ai img {
+        width: 144px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   TABLET NA VERTICAL (ate 768px)
+   A lateral (aside) desce para baixo do conteudo e o layout
+   passa a ter uma unica coluna.
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+
+    .container {
+        padding-inline: 24px;
+    }
+
+    /* ----- MAIN: 1 coluna ----- */
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "featured"
+            "weekly"
+            "ai"
+            "aside";
+        margin-block: 32px;
+        row-gap: 48px;
+    }
+
+    /* ----- HEADER ----- */
+    #primary {
+        padding-block: 16px;
+    }
+
+    /* Menu secundario vira uma barra com rolagem lateral (swipe) */
+    #secondary {
+        grid-auto-columns: max-content;
+        justify-content: start;
+        column-gap: 24px;
+        white-space: nowrap;
+
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+
+        /* a barra encosta nas bordas da tela */
+        margin-inline: -24px;
+        padding-inline: 24px;
+    }
+
+    #secondary::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* ----- FEATURED: noticia principal em cima, as 4 menores embaixo ----- */
+    #featured {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+    }
+
+    #featured > .card {
+        aspect-ratio: 16 / 10;
+    }
+
+    #featured > .grid .card {
+        aspect-ratio: 4 / 3;
+    }
+
+    #featured img {
+        width: 100%;
+    }
+
+    /* o texto passa a usar a largura inteira do card */
+    #featured .card figcaption {
+        left: 0;
+        right: 0;
+        padding: 16px;
+    }
+
+    /* ----- WEEKLY: 2 colunas ----- */
+    #weekly > div {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ----- AI: imagem menor ao lado do texto ----- */
+    #ai article {
+        grid-template-columns: 1fr 140px;
+    }
+
+    #ai img {
+        width: 100%;
+    }
+
+    /* ----- ASIDE: anuncio + "Viu isso aqui?" em 2 colunas ----- */
+    /* o banner mostra a imagem inteira (cortar esconderia o texto dele) */
+    #ads img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+    }
+
+    #more > div {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   CELULAR (ate 480px)
+   ---------------------------------------------------------- */
+@media (max-width: 480px) {
+
+    .container {
+        padding-inline: 16px;
+    }
+
+    main {
+        margin-block: 24px;
+        row-gap: 40px;
+    }
+
+    /* ----- HEADER: so os icones no topo, sobra espaco pro logo ----- */
+    #primary {
+        padding-block: 12px;
+    }
+
+    #primary strong {
+        display: none;
+    }
+
+    #primary div img {
+        width: 28px;
+        height: 28px;
+    }
+
+    #primary div:nth-child(2) img {
+        width: auto;
+        height: 24px;
+    }
+
+    #secondary {
+        margin-inline: -16px;
+        padding-inline: 16px;
+    }
+
+    #secondary a {
+        padding-block: 4px;
+    }
+
+    /* ----- FEATURED: tudo em 1 coluna ----- */
+    #featured {
+        gap: 12px;
+    }
+
+    #featured > .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #featured > .card,
+    #featured > .grid .card {
+        aspect-ratio: 4 / 3;
+    }
+
+    #featured .card figcaption {
+        padding: 12px;
+    }
+
+    /* titulo principal menor pra nao ocupar o card inteiro */
+    #featured > .card h2 {
+        font-size: 20px;
+    }
+
+    /* ----- WEEKLY: 1 coluna ----- */
+    #weekly > div {
+        grid-template-columns: 1fr;
+    }
+
+    #weekly img {
+        height: 180px;
+    }
+
+    /* ----- AI: imagem em cima, texto embaixo ----- */
+    #ai article {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #ai article > div:last-child {
+        order: -1;
+    }
+
+    #ai img {
+        aspect-ratio: 16 / 9;
+        height: auto;
+    }
+
+    #ai article > div:first-child h3 {
+        font-size: 16px;
+    }
+
+    /* ----- ASIDE: lista em 1 coluna ----- */
+    #more > div {
+        grid-template-columns: 1fr;
+    }
+
+}

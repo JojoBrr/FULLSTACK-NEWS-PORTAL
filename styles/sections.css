@@ -48,7 +48,7 @@ section header {
                 margin-top: 8px;
             }
 
-            &::has(.text-lg){
+            &:has(.text-lg){
                 padding: 12px;
                 
             }
@@ -98,8 +98,8 @@ section header {
     }
 }
 
-#asside {
-    grid-area: asside;
+#aside {
+    grid-area: aside;
 }
 
 #more {
